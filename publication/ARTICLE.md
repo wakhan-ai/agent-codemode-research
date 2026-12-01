@@ -16,7 +16,21 @@ The Model Context Protocol defines a standard tool discovery and invocation surf
 
 Cloudflare reported more than 2,500 API endpoints accessible through a compact Code Mode interface and approximately 1,000 initial tool-schema tokens versus around 1.17 million for an all-at-once API schema comparison [1]. These are **vendor-reported initial-schema figures**, not independently reproduced end-to-end cost reductions. Our question is when generated programs reduce model round-trips and intermediate context without sacrificing correctness.
 
+Both modes can make concurrent independent calls. The hypothesised advantage is moving *mechanical intermediate processing* out of repeated model inference.
+
+## 2. What Code Mode changes
+
+Cloudflare documents Code Mode variants involving `search()` and `execute()`, a single-code-tool pattern, isolated runtime execution and connectors [1–3]. The model discovers relevant interfaces, writes JavaScript/TypeScript and delegates loops, branching, concurrency, joins and reductions to a runtime. MCP remains the interoperability protocol; Code Mode changes how operations are orchestrated. Anthropic's Programmatic Tool Calling and Goose's Code Mode extension provide related, but not identical, approaches [5–6].
+
+Cloudflare Dynamic Workers are **not a general-purpose operating-system shell**. A `kubectl`, `gh` or `aws` operation must be implemented as a separate authorised host-side gateway with strict operation schemas, own authentication, scope checks, quotas and structured outputs. Model-generated code must not obtain production credentials or arbitrary shell access.
+
 ### Figure 1 — Orchestration comparison
+
+![Figure 1 — Orchestration comparison](../figures/figure-01-orchestration.png)
+
+*Figure 1. Conventional model-directed MCP tool orchestration compared with programmatic execution through Code Mode. The proposed efficiency gain comes from reducing repeated model involvement and unnecessary intermediate context.*
+
+**Mermaid source for Figure 1**
 
 ```mermaid
 flowchart LR
@@ -30,14 +44,6 @@ E --> G["Kubernetes / GitHub / Metrics / Logs"]
 G --> H["Validated evidence"]
 H --> A
 ```
-
-Both modes can make concurrent independent calls. The hypothesised advantage is moving *mechanical intermediate processing* out of repeated model inference.
-
-## 2. What Code Mode changes
-
-Cloudflare documents Code Mode variants involving `search()` and `execute()`, a single-code-tool pattern, isolated runtime execution and connectors [1–3]. The model discovers relevant interfaces, writes JavaScript/TypeScript and delegates loops, branching, concurrency, joins and reductions to a runtime. MCP remains the interoperability protocol; Code Mode changes how operations are orchestrated. Anthropic's Programmatic Tool Calling and Goose's Code Mode extension provide related, but not identical, approaches [5–6].
-
-Cloudflare Dynamic Workers are **not a general-purpose operating-system shell**. A `kubectl`, `gh` or `aws` operation must be implemented as a separate authorised host-side gateway with strict operation schemas, own authentication, scope checks, quotas and structured outputs. Model-generated code must not obtain production credentials or arbitrary shell access.
 
 ## 3. Six connecting pillars
 
@@ -54,6 +60,12 @@ Cloudflare Dynamic Workers are **not a general-purpose operating-system shell**.
 **Pillar 6 — Observability and reuse.** Trace program hashes, tool calls, retries, timings, data volume and validation. Promote repeatable programs to versioned workflows only after testing and compatibility checks.
 
 ### Figure 2 — Production reference architecture
+
+![Figure 2 — Production reference architecture](../figures/figure-02-architecture.png)
+
+*Figure 2. Proposed production architecture connecting the AI agent, isolated Code Mode execution, host-side MCP capability gateway, Kubernetes, GitHub, monitoring services, controlled CLI tools and evidence verification.*
+
+**Mermaid source for Figure 2**
 
 ```mermaid
 flowchart TB
@@ -160,6 +172,12 @@ Namespace checks in application code are defence in depth; Kubernetes RBAC must 
 We propose three strategies: **direct MCP** for low-complexity lookups; **fresh Code Mode** for mechanical multi-step or data-intensive work; and **verified workflow reuse** for recurring tasks with stable interfaces and validated execution programs. This is a research proposal; the selector's thresholds are uncalibrated.
 
 ### Figure 3 — Adaptive execution
+
+![Figure 3 — Adaptive execution](../figures/figure-03-adaptive-policy.png)
+
+*Figure 3. Proposed adaptive execution policy selecting direct MCP, generated Code Mode or reusable verified workflows according to task characteristics and execution constraints.*
+
+**Mermaid source for Figure 3**
 
 ```mermaid
 flowchart TD
