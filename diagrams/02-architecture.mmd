@@ -1,0 +1,16 @@
+flowchart TB
+U["Engineer / user"] --> A["Planning LLM"]
+A --> D["MCP discovery and execution selection"]
+D --> E["Isolated Code Mode program"]
+E --> G["Host-side capability gateway"]
+G --> P["RBAC, policy, resource scope, argument validation"]
+P --> K["Kubernetes API / approved kubectl adapter"]
+P --> H["GitHub API / approved gh adapter"]
+P --> O["Prometheus, Loki, Cloudflare"]
+K --> R["Evidence reducer + provenance"]
+H --> R
+O --> R
+R --> V["Output schema + invariant checks"]
+V --> A
+E -.-> T["OpenTelemetry traces"]
+G -.-> T
