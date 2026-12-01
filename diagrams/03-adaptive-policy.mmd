@@ -1,0 +1,13 @@
+flowchart TD
+A["Task intent"] --> B["Extract complexity features"]
+B --> P["Validate task authority"]
+P --> C{"Compatible verified workflow?"}
+C -->|Yes| W["Run versioned verified workflow"]
+C -->|No| D{"Multi-step / data intensive?"}
+D -->|No| M["Direct MCP"]
+D -->|Yes| E["Generate Code Mode program"]
+W --> X["Authorised capability gateway"]
+M --> X
+E --> X
+X --> V["Verify outputs and provenance"]
+V --> R["Report result and execution trace"]
