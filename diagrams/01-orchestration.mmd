@@ -1,0 +1,10 @@
+flowchart LR
+A["LLM: plan"] --> B{"Execution strategy"}
+B --> C["Direct MCP tool calls"]
+B --> D["Code Mode: generated program"]
+C --> E["Host-authorised gateway"]
+D --> F["Isolated runtime: loops, joins, aggregation"]
+F --> E
+E --> G["Kubernetes / GitHub / Prometheus / Loki"]
+G --> H["Validated evidence"]
+H --> A
